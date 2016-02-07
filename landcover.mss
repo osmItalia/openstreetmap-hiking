@@ -1,100 +1,73 @@
 // --- Parks, woods, other green things ---
 
 @grass: #cdebb0; // also meadow, common, garden, village_green
-@golf_course: #b5e3b5;
 @scrub: #b5e3b5;
-@forest: #add19e;       // Lch(80,30,135)
+@forest: #c1e5b1;       // Lch(80,30,135)
 @forest-text: #46673b;  // Lch(40,30,135)
 @park: #c8facc;         // Lch(94,30,145) also recreation_ground
 @orchard: #aedfa3;
+@bare_ground: #f4e9d2;
 
 // --- sports ---
 
-@stadium: #3c9; // also sports_centre
-@track: #74dcba;
-@pitch: #8ad3af;
+@stadium: #99ffac; // also sports_centre
+@track: #80ff80;
+@pitch: @stadium;
 
 // --- "base" landuses ---
 
-@residential: #e0dfdf;      // Lch(89,0,0)
+@residential: #f4f4f4;      // Lch(89,0,0)
 @residential-line: #B9B9B9; // Lch(75,0,0)
-@retail: #FFD6D1;           // Lch(89,16,30)
-@retail-line: #D99C95;      // Lch(70,25,30)
-@commercial: #F2DAD9;       // Lch(89,8.5,25)
-@commercial-line: #D1B2B0;  // Lch(75,12,25)
-@industrial: #EBDBE8;       // Lch(89,9,330)
-@industrial-line: #C6B3C3;  // Lch(75,11,330)
-@railway: @industrial;
+@retail: @residential;           // Lch(89,16,30)
+@retail-line: @residential-line;      // Lch(70,25,30)
+@commercial: @residential;       // Lch(89,8.5,25)
+@commercial-line: @residential-line;  // Lch(75,12,25)
+@industrial: @residential;       // Lch(89,9,330)
+@industrial-line: @residential-line;  // Lch(75,11,330)
+@parking: @residential;
+@railway: @residential;
 @railway-line: @industrial-line;
-@farmland: #EDDDC9;         // Lch(89,12,80) (Also used for farm)
-@farmland-line: #C8B69E;    // Lch(75,15,80)
+@station: @residential;
+@construction: @residential;
 
-@farmyard: #EFD6B5;         // Lch(87,20,80)
-@farmyard-line: #D1B48C;    // Lch(75,25,80)
+@farmland: @orchard;         // Lch(89,12,80) (Also used for farm)
+@farmland-line: @orchard;    // Lch(75,15,80)
+@farmyard: @orchard;         // Lch(87,20,80)
+@farmyard-line: @orchard;    // Lch(75,25,80)
 
 // --- Other ----
 
 @aerodrome: #e9e7e2;
 @allotments: #e5c7ab;
 @apron: #e9d1ff;
-@bare_ground: #eee5dc;
 @campsite: #def6c0; // also caravan_site, picnic_site
 @cemetery: #aacbaf; // also grave_yard
-@construction: #b6b592;
+
 @danger_area: pink;
 @garages: #dfddce;
 @heath: #d6d99f;
 @mud: rgba(203,177,154,0.3); // produces #e6dcd1 over @land
-@parking: #f7efb7;
+
 @place_of_worship: #cdccc9;
 @place_of_worship_outline: #111;
 @playground: #ccfff1;
-@power: darken(@industrial, 5%);
-@power-line: darken(@industrial-line, 5%);
 @rest_area: #efc8c8; // also services
 @sand: #f5e9c6;
 @educational_areas_and_hospital: #f0f0d8;
-@station: #d4aaaa;
 @tourism: #734a08;
 @quarry: #c5c3c3;
-@military: #f55;
-@beach: #fff1ba;
+@beach: #fff5c1;
+@polyopa: 0.4;
 
 #landcover-low-zoom[zoom < 10],
 #landcover[zoom >= 10] {
-
-  ::first {
-    [feature = 'wetland_mud'],
-    [feature = 'wetland_tidalflat'] {
-      [zoom >= 9] {
-        polygon-fill: @mud;
-        [way_pixels >= 4]  { polygon-gamma: 0.75; }
-        [way_pixels >= 64] { polygon-gamma: 0.3;  }
-      }
-    }
-  }
-
-  [feature = 'leisure_swimming_pool'][zoom >= 14] {
-    polygon-fill: @water-color;
-    line-color: saturate(darken(@water-color, 40%), 30%);
-    line-width: 0.5;
-    [way_pixels >= 4]  { polygon-gamma: 0.75; }
-    [way_pixels >= 64] { polygon-gamma: 0.3;  }
-  }
-
-  [feature = 'leisure_playground'][zoom >= 13] {
-    polygon-fill: @playground;
-    line-color: darken(@playground, 60%);
-    line-width: 0.3;
-    [way_pixels >= 4]  { polygon-gamma: 0.75; }
-    [way_pixels >= 64] { polygon-gamma: 0.3;  }
-  }
 
   [feature = 'tourism_camp_site'],
   [feature = 'tourism_caravan_site'],
   [feature = 'tourism_picnic_site'] {
     [zoom >= 10] {
       polygon-fill: @campsite;
+      polygon-opacity: @polyopa;
       line-color: saturate(darken(@campsite, 60%), 30%);
       line-width: 0.3;
       [way_pixels >= 4]  { polygon-gamma: 0.75; }
@@ -102,51 +75,29 @@
     }
   }
 
-  [feature = 'landuse_quarry'][zoom >= 10] {
-    polygon-fill: @quarry;
+  [feature = 'landuse_quarry'][zoom >= 12] {
     polygon-pattern-file: url('symbols/quarry.png');
-    line-width: 0.5;
-    line-color: grey;
-    [way_pixels >= 4]  { polygon-pattern-gamma: 0.75; }
-    [way_pixels >= 64] { polygon-pattern-gamma: 0.3;  }
+          [way_pixels >= 4]  { polygon-pattern-gamma: 0.75; }
+      [way_pixels >= 64] { polygon-pattern-gamma: 0.3;  }
   }
 
-  [feature = 'landuse_vineyard'] {
-    [zoom >= 10] {
-      polygon-fill: @orchard;
-      [way_pixels >= 4]  { polygon-gamma: 0.75; }
-      [way_pixels >= 64] { polygon-gamma: 0.3;  }
-    }
-    [zoom >= 14] {
+  [feature = 'landuse_vineyard'][zoom >= 12] {
       polygon-pattern-file: url('symbols/vineyard.png');
       polygon-pattern-alignment: global;
       [way_pixels >= 4]  { polygon-pattern-gamma: 0.75; }
       [way_pixels >= 64] { polygon-pattern-gamma: 0.3;  }
-    }
   }
 
-  [feature = 'landuse_orchard'] {
-    [zoom >= 10] {
-      polygon-fill: @orchard;
-      [way_pixels >= 4]  { polygon-gamma: 0.75; }
-      [way_pixels >= 64] { polygon-gamma: 0.3;  }
-    }
-    [zoom >= 14] {
+  [feature = 'landuse_orchard'][zoom >= 12] {
       polygon-pattern-file: url('symbols/orchard.png');
       polygon-pattern-alignment: global;
       [way_pixels >= 4]  { polygon-pattern-gamma: 0.75; }
       [way_pixels >= 64] { polygon-pattern-gamma: 0.3;  }
-    }
   }
 
   [feature = 'landuse_cemetery'],
   [feature = 'amenity_grave_yard'] {
-    [zoom >= 10] {
-      polygon-fill: @cemetery;
-      [way_pixels >= 4]  { polygon-gamma: 0.75; }
-      [way_pixels >= 64] { polygon-gamma: 0.3;  }
-    }
-    [zoom >= 14] {
+    [zoom >= 16] {
       [religion = 'jewish'] { polygon-pattern-file: url('symbols/grave_yard_jewish.png'); }
       [religion = 'christian'] { polygon-pattern-file: url('symbols/grave_yard_christian.png'); }
       [religion = 'INT-generic'] { polygon-pattern-file: url('symbols/grave_yard_generic.png'); }
@@ -169,19 +120,12 @@
     }
   }
 
-  [feature = 'amenity_prison'][zoom >= 10][way_pixels > 75] {
-    polygon-pattern-file: url('symbols/grey_vertical_hatch.png');
-    polygon-pattern-alignment: global;
-    line-color: #888;
-    line-width: 3;
-    line-opacity: 0.329;
-  }
-
   [feature = 'landuse_residential'][zoom >= 10] {
     polygon-fill: @residential;
     [zoom >= 16] {
       line-width: .5;
       line-color: @residential-line;
+      polygon-opacity: @polyopa;
       [name != ''] {
         line-width: 0.7;
       }
@@ -190,45 +134,21 @@
     [way_pixels >= 64] { polygon-gamma: 0.3;  }
   }
 
-  [feature = 'landuse_garages'][zoom >= 13] {
-    polygon-fill: @garages;
-    [way_pixels >= 4]  { polygon-gamma: 0.75; }
-    [way_pixels >= 64] { polygon-gamma: 0.3;  }
-  }
-
-  [feature = 'military_danger_area'] {
-    [zoom >= 9][zoom < 11] {
-      polygon-fill: @danger_area;
-      polygon-opacity: 0.3;
-      [way_pixels >= 4]  { polygon-gamma: 0.75; }
-      [way_pixels >= 64] { polygon-gamma: 0.3;  }
-    }
-    [zoom >= 11] {
-      polygon-pattern-file: url('symbols/danger.png');
-      [way_pixels >= 4]  { polygon-pattern-gamma: 0.75; }
-      [way_pixels >= 64] { polygon-pattern-gamma: 0.3;  }
-    }
-  }
 
   [feature = 'leisure_park'],
   [feature = 'leisure_recreation_ground'] {
     [zoom >= 10] {
       polygon-fill: @park;
+      polygon-opacity: @polyopa;
       [way_pixels >= 4]  { polygon-gamma: 0.75; }
       [way_pixels >= 64] { polygon-gamma: 0.3;  }
     }
   }
 
-  [feature = 'leisure_golf_course'][zoom >= 10],
-  [feature = 'leisure_miniature_golf'][zoom >= 15] {
-    polygon-fill: @golf_course;
-    [way_pixels >= 4]  { polygon-gamma: 0.75; }
-    [way_pixels >= 64] { polygon-gamma: 0.3;  }
-  }
-
   [feature = 'landuse_allotments'] {
     [zoom >= 10][zoom < 14] {
       polygon-fill: @allotments;
+      polygon-opacity: @polyopa;
       [way_pixels >= 4]  { polygon-gamma: 0.75; }
       [way_pixels >= 64] { polygon-gamma: 0.3;  }
     }
@@ -240,17 +160,9 @@
     }
   }
 
-  [feature = 'landuse_forest'],
-  [feature = 'natural_wood'] {
-    [zoom >= 8] {
-      polygon-fill: @forest;
-      [way_pixels >= 4]  { polygon-gamma: 0.75; }
-      [way_pixels >= 64] { polygon-gamma: 0.3;  }
-    }
-  }
-
   [feature = 'landuse_farmyard'][zoom >= 10] {
     polygon-fill: @farmyard;
+    polygon-opacity: @polyopa;
       [zoom >= 16] {
         line-width: 0.5;
         line-color: @farmyard-line;
@@ -267,6 +179,7 @@
   [feature = 'landuse_greenhouse_horticulture'] {
     [zoom >= 10] {
       polygon-fill: @farmland;
+      polygon-opacity: @polyopa;
       [zoom >= 16] {
         line-width: .5;
         line-color: @farmland-line;
@@ -276,15 +189,13 @@
     }
   }
 
-  [feature = 'landuse_meadow'],
-  [feature = 'natural_grassland'],
-  [feature = 'landuse_grass'],
   [feature = 'landuse_recreation_ground'],
   [feature = 'landuse_village_green'],
   [feature = 'leisure_common'],
   [feature = 'leisure_garden'] {
     [zoom >= 10] {
       polygon-fill: @grass;
+      polygon-opacity: @polyopa;
       [way_pixels >= 4]  { polygon-gamma: 0.75; }
       [way_pixels >= 64] { polygon-gamma: 0.3;  }
     }
@@ -292,6 +203,7 @@
 
   [feature = 'landuse_retail'][zoom >= 10] {
     polygon-fill: @retail;
+    polygon-opacity: @polyopa;
     [zoom >= 16] {
       line-width: 0.5;
       line-color: @retail-line;
@@ -305,6 +217,7 @@
 
   [feature = 'landuse_industrial'][zoom >= 10] {
     polygon-fill: @industrial;
+    polygon-opacity: @polyopa;
     [zoom >= 16] {
       line-width: .5;
       line-color: @industrial-line;
@@ -318,6 +231,7 @@
 
   [feature = 'landuse_railway'][zoom >= 10] {
     polygon-fill: @railway;
+    polygon-opacity: @polyopa;
     [zoom >= 16][name != ''] {
       line-width: 0.7;
       line-color: @railway-line;
@@ -326,27 +240,9 @@
     [way_pixels >= 64] { polygon-gamma: 0.3;  }
   }
 
-  [feature = 'power_station'][zoom >= 10],
-  [feature = 'power_generator'][zoom >= 10],
-  [feature = 'power_sub_station'][zoom >= 13],
-  [feature = 'power_substation'][zoom >= 13] {
-    polygon-fill: @industrial;
-    [zoom >= 15] {
-      polygon-fill: @power;
-    }
-    [zoom >= 16] {
-      line-width: 0.5;
-      line-color: @power-line;
-      [name != ''] {
-        line-width: 0.7;
-      }
-    }
-    [way_pixels >= 4]  { polygon-gamma: 0.75; }
-    [way_pixels >= 64] { polygon-gamma: 0.3;  }
-  }
-
   [feature = 'landuse_commercial'][zoom >= 10] {
     polygon-fill: @commercial;
+    polygon-opacity: @polyopa;
     [zoom >= 16] {
       line-width: 0.5;
       line-color: @commercial-line;
@@ -363,44 +259,37 @@
   [feature = 'landuse_construction'] {
     [zoom >= 10] {
       polygon-fill: @construction;
+      polygon-opacity: @polyopa;
       [way_pixels >= 4]  { polygon-gamma: 0.75; }
       [way_pixels >= 64] { polygon-gamma: 0.3;  }
     }
   }
 
-  [feature = 'natural_bare_rock'][zoom >= 9] {
-    polygon-fill: @bare_ground;
-    [way_pixels >= 4]  { polygon-gamma: 0.75; }
-    [way_pixels >= 64] { polygon-gamma: 0.3;  }
-    [zoom >= 13] {
+  [feature = 'natural_bare_rock'][zoom >= 13] {
       polygon-pattern-file: url('symbols/rock_overlay.png');
-      [way_pixels >= 4]  { polygon-pattern-gamma: 0.75; }
-      [way_pixels >= 64] { polygon-pattern-gamma: 0.3;  }
-    }
+      [way_pixels >= 4]  { polygon-pattern-gamma: 0.5; }
+      [way_pixels >= 64] { polygon-pattern-gamma: 0.2;  }
   }
 
   [feature = 'natural_scree'],
   [feature = 'natural_shingle'] {
-    [zoom >= 9] {
-      polygon-fill: @bare_ground;
-      [way_pixels >= 4]  { polygon-gamma: 0.75; }
-      [way_pixels >= 64] { polygon-gamma: 0.3;  }
-      [zoom >= 13] {
-        polygon-pattern-file: url('symbols/scree_overlay.png');
-        [way_pixels >= 4]  { polygon-pattern-gamma: 0.75; }
-        [way_pixels >= 64] { polygon-pattern-gamma: 0.3;  }
-      }
+    [zoom >= 12] {
+	polygon-pattern-file: url('symbols/scree_overlay.png');
+	[way_pixels >= 4]  { polygon-pattern-gamma: 0.5; }
+	[way_pixels >= 64] { polygon-pattern-gamma: 0.2;  }
     }
   }
 
   [feature = 'natural_sand'][zoom >= 9] {
     polygon-fill: @sand;
+    polygon-opacity: @polyopa;
     [way_pixels >= 4]  { polygon-gamma: 0.75; }
     [way_pixels >= 64] { polygon-gamma: 0.3;  }
   }
 
   [feature = 'natural_heath'][zoom >= 10] {
     polygon-fill: @heath;
+    polygon-opacity: @polyopa;
     [way_pixels >= 4]  { polygon-gamma: 0.75; }
     [way_pixels >= 64] { polygon-gamma: 0.3;  }
   }
@@ -408,6 +297,7 @@
   [feature = 'natural_scrub'] {
     [zoom >= 10] {
       polygon-fill: @scrub;
+      polygon-opacity: @polyopa;
       [way_pixels >= 4]  { polygon-gamma: 0.75; }
       [way_pixels >= 64] { polygon-gamma: 0.3;  }
     }
@@ -417,9 +307,10 @@
       [way_pixels >= 64] { polygon-pattern-gamma: 0.3;  }
     }
   }
- 
+
   [feature = 'wetland_swamp'][zoom >= 8] {
     polygon-fill: @forest;
+    polygon-opacity: @polyopa;
     [way_pixels >= 4]  { polygon-gamma: 0.75; }
     [way_pixels >= 64] { polygon-gamma: 0.3;  }
   }
@@ -428,15 +319,7 @@
   [feature = 'wetland_string_bog'] {
     [zoom >= 10] {
       polygon-fill: @heath;
-      [way_pixels >= 4]  { polygon-gamma: 0.75; }
-      [way_pixels >= 64] { polygon-gamma: 0.3;  }
-    }
-  }
-
-  [feature = 'wetland_wet_meadow'],
-  [feature = 'wetland_marsh'] {
-    [zoom >= 10] {
-      polygon-fill: @grass;
+      polygon-opacity: @polyopa;
       [way_pixels >= 4]  { polygon-gamma: 0.75; }
       [way_pixels >= 64] { polygon-gamma: 0.3;  }
     }
@@ -449,6 +332,7 @@
   [feature = 'amenity_kindergarten'] {
     [zoom >= 10] {
       polygon-fill: @residential;
+      polygon-opacity: @polyopa;
       [zoom >= 12] {
         polygon-fill: @educational_areas_and_hospital;
         [zoom >= 13] {
@@ -465,6 +349,7 @@
   [feature = 'amenity_bicycle_parking'][zoom >= 10],
   [feature = 'amenity_motorcycle_parking'][zoom >= 10] {
     polygon-fill: @parking;
+    polygon-opacity: @polyopa;
     [zoom >= 15] {
       line-width: 0.3;
       line-color: saturate(darken(@parking, 40%), 20%);
@@ -475,12 +360,14 @@
 
   [feature = 'aeroway_apron'][zoom >= 10] {
     polygon-fill: @apron;
+    polygon-opacity: @polyopa;
     [way_pixels >= 4]  { polygon-gamma: 0.75; }
     [way_pixels >= 64] { polygon-gamma: 0.3;  }
   }
 
   [feature = 'aeroway_aerodrome'][zoom >= 10] {
     polygon-fill: @aerodrome;
+    polygon-opacity: @polyopa;
     line-width: 0.2;
     line-color: saturate(darken(@aerodrome, 40%), 20%);
     [way_pixels >= 4]  { polygon-gamma: 0.75; }
@@ -489,6 +376,7 @@
 
   [feature = 'natural_beach'][zoom >= 10] {
     polygon-fill: @beach;
+    polygon-opacity: @polyopa;
     polygon-pattern-file: url('symbols/beach.png');
     polygon-pattern-alignment: global;
     [way_pixels >= 4]  { polygon-pattern-gamma: 0.75; }
@@ -499,6 +387,7 @@
   [feature = 'highway_rest_area'] {
     [zoom >= 10] {
       polygon-fill: @rest_area;
+      polygon-opacity: @polyopa;
       [way_pixels >= 4]  { polygon-gamma: 0.75; }
       [way_pixels >= 64] { polygon-gamma: 0.3;  }
     }
@@ -538,19 +427,6 @@
   }
 }
 
-/* man_made=cutline */
-#landcover-line {
-  [zoom >= 14] {
-    line-width: 1.5;
-    line-join: round;
-    line-cap: square;
-    line-color: @land-color;
-    [zoom >= 16] {
-      line-width: 2;
-    }
-  }
-}
-
 #landcover-area-symbols {
   [int_wetland != null][zoom >= 10] {
     polygon-pattern-file: url('symbols/wetland.png');
@@ -586,98 +462,57 @@
   [natural = 'wood'][zoom >= 13]::wood {
     polygon-pattern-file: url('symbols/forest.png'); // Lch(55,30,135)
     polygon-pattern-alignment: global;
-    opacity: 0.4; // The entire layer has opacity to handle overlapping forests
+    opacity: 0.6; // The entire layer has opacity to handle overlapping forests
   }
 }
 
-#landuse-overlay {
-  [landuse = 'military'][zoom >= 7][way_pixels > 900],
-  [landuse = 'military'][zoom >= 8][way_pixels > 100],
-  [landuse = 'military'][zoom >= 10][way_pixels > 75] {
-    polygon-pattern-file: url('symbols/military_red_hatch.png');
-    polygon-pattern-alignment: global;
-    line-color: @military;
-    line-width: 3;
-    line-opacity: 0.329;
-  }
+#nature-reserve-text[zoom >= 13][way_pixels > 192000] {
+	text-name: "[name]";
+	text-face-name: @book-fonts;
+	text-fill: green;
+	text-halo-radius: 1.0;
+	text-halo-fill: rgba(255,255,255,0.6);
+	text-placement: line;
+	text-clip: true;
+	text-vertical-alignment: middle;
+	text-dy: -10;
+	text-size: 5;
+	[zoom >= 16]{
+		text-size: 8;
+	}
 }
 
-#cliffs {
-  [natural = 'cliff'][zoom >= 13] {
-    line-pattern-file: url('symbols/cliff.png');
-    [zoom >= 15] {
-      line-pattern-file: url('symbols/cliff2.png');
+#nature-reserve-boundaries {
+  [way_pixels > 100][zoom >= 7] {
+    [zoom < 10] {
+      ::fill {
+        opacity: 0.05;
+        polygon-fill: green;
+      }
     }
-  }
-  [man_made = 'embankment'][zoom >= 15]::man_made {
-    line-pattern-file: url('symbols/embankment.png');
-  }
-}
-
-#area-barriers {
-  [zoom >= 16] {
-    line-color: #444;
-    line-width: 0.4;
-    [barrier = 'hedge'] {
-      polygon-fill: #aed1a0;
-    }
-  }
-}
-
-.barriers {
-  [zoom >= 16] {
-    line-width: 0.4;
-    line-color: #444;
-  }
-  [barrier = 'embankment'][zoom >= 14] {
-    line-width: 0.4;
-    line-color: #444;
-  }
-  [barrier = 'hedge'][zoom >= 16] {
-    line-width: 3;
-    line-color: #aed1a0;
-  }
-}
-
-#tourism-boundary {
-  [tourism = 'zoo'][zoom >= 10][way_pixels >= 20],
-  [tourism = 'theme_park'][zoom >= 10][way_pixels >= 20] {
     a/line-width: 1;
     a/line-offset: -0.5;
-    a/line-color: @tourism;
-    a/line-opacity: 0.5;
+    a/line-color: green;
+    a/line-opacity: 0.25;
     a/line-join: round;
     a/line-cap: round;
-    [zoom >= 17],
-    [way_pixels >= 60] {
-      b/line-width: 4;
-      b/line-offset: -2;
-      b/line-color: @tourism;
-      b/line-opacity: 0.3;
-      b/line-join: round;
-      b/line-cap: round;    
-    }
-    [zoom >= 17] {
+    a/line-dasharray: 20, 5;
+    b/line-width: 1;
+    b/line-offset: -1;
+    b/line-color: green;
+    b/line-opacity: 0.15;
+    b/line-join: round;
+    b/line-cap: round;
+    b/line-dasharray: 20, 5;
+    [zoom >= 10] {
       a/line-width: 2;
       a/line-offset: -1;
+      b/line-width: 4;
+      b/line-offset: -2;
+    }
+    [zoom >= 14] {
       b/line-width: 6;
       b/line-offset: -3;
     }
-  }
-}
-
-#text-line {
-  [feature = 'natural_cliff'][zoom >= 15],
-  [feature = 'man_made_embankment'][zoom >= 15] {
-    text-name: "[name]";
-    text-halo-radius: 1;
-    text-halo-fill: rgba(255,255,255,0.6);
-    text-fill: #999;
-    text-size: 10;
-    text-face-name: @book-fonts;
-    text-placement: line;
-    text-dy: 8;
-    text-vertical-alignment: middle;
-    text-spacing: 400;
   }
 }

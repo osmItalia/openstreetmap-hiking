@@ -1,49 +1,41 @@
 /* For the main linear features, such as roads and railways. */
 
 //road colors for major roads were generated with scripts/generate_road_colors.py
-@motorway-fill: #e892a2; // Lch(70,35,10), error 0.5
-@trunk-fill: #f9b29c; // Lch(79,33,42), error 0.7
-@primary-fill: #fcd6a4; // Lch(88,31,74), error 1.7
-@secondary-fill: #f7fabf; // Lch(97,29,106), error 1.7
-@tertiary-fill: #ffffff;
+@motorway-fill: #fdbd54; // Lch(70,35,10), error 0.5
+@trunk-fill: @motorway-fill; // Lch(79,33,42), error 0.7
+@primary-fill: #f7fabf; // Lch(88,31,74), error 1.7
+@secondary-fill: @primary-fill; // Lch(97,29,106), error 1.7
+@tertiary-fill: @primary-fill;
 @residential-fill: #ffffff;
 @service-fill: @residential-fill;
-@living-street-fill: #ededed;
+@living-street-fill: @residential-fill;
 @pedestrian-fill: #dddde8;
-@raceway-fill: pink;
-@road-fill: #ddd;
-@footway-fill: salmon;
-@steps-fill: @footway-fill;
-@cycleway-fill: blue;
-@bridleway-fill: green;
-@track-fill: #996600;
+@raceway-fill: @residential-fill;
+@road-fill: @residential-fill;
+@track-fill: @residential-fill;
 @aeroway-fill: #bbc;
 @runway-fill: @aeroway-fill;
 @taxiway-fill: @aeroway-fill;
 @helipad-fill: @aeroway-fill;
 
-@motorway-low-zoom: #e66e89; // Lch(62,50,10), error 0.7
-@trunk-low-zoom: #fa9476; // Lch(72,50,42), error 0.8
-@primary-low-zoom: #f8c171; // Lch(82,50,74), error 2.1
-@secondary-low-zoom: #e6ef89; // Lch(92,50,106), error 2.2
+@motorway-low-zoom: @motorway-fill; // Lch(62,50,10), error 0.7
+@trunk-low-zoom: @motorway-fill; // Lch(72,50,42), error 0.8
+@primary-low-zoom: @primary-fill; // Lch(82,50,74), error 2.1
+@secondary-low-zoom: @primary-fill; // Lch(92,50,106), error 2.2
 
 @default-casing: white;
-@motorway-casing: #dc2a67; // Lch(50,70,10), error 1.1
-@trunk-casing: #c84e2f; // Lch(50,65,42), error 0.7
-@primary-casing: #a06b00; // Lch(50,60,74), error 1.6
-@secondary-casing: #707d05; // Lch(50,55,106), error 1.9
-@tertiary-casing: #8f8f8f;
+@motorway-casing: #0dc10d; // Lch(50,70,10), error 1.1
+@trunk-casing: @motorway-casing; // Lch(50,65,42), error 0.7
+@primary-casing: #ffac03; // Lch(50,60,74), error 1.6
+@secondary-casing: @primary-casing; // Lch(50,55,106), error 1.9
+@tertiary-casing: @primary-casing;
 @residential-casing: #bbb;
 @road-casing: @residential-casing;
 @service-casing: @residential-casing;
 @living-street-casing: @residential-casing;
+@track-casing: #c08000;
 @pedestrian-casing: #999;
-@path-casing: @default-casing;
-@footway-casing: @default-casing;
-@steps-casing: @default-casing;
-@cycleway-casing: @default-casing;
-@bridleway-casing: @default-casing;
-@track-casing: @default-casing;
+
 
 @motorway-low-zoom-casing: #c24e6b; // Lch(50,50,10), error 0.8
 @trunk-low-zoom-casing: #cf6649; // Lch(56,55,42), error 0.9
@@ -70,137 +62,116 @@
 @residential-tunnel-fill: darken(@residential-fill, 5%);
 @living-street-tunnel-fill: lighten(@living-street-fill, 10%);
 
-@motorway-width-z5:               0.5;
-@trunk-width-z5:                  0.4;
+@motorway-width-z5:               0.4;
+@trunk-width-z5:                  0.3;
 
-@motorway-width-z7:               0.8;
-@trunk-width-z7:                  0.6;
+@motorway-width-z7:               0.6;
+@trunk-width-z7:                  0.4;
 
-@motorway-width-z8:               1;
-@trunk-width-z8:                  1;
-@primary-width-z8:                1;
+@motorway-width-z8:               0.8;
+@trunk-width-z8:                  0.8;
+@primary-width-z8:                0.8;
 
-@motorway-width-z9:               1.4;
-@trunk-width-z9:                  1.4;
-@primary-width-z9:                1.4;
-@secondary-width-z9:              1;
+@motorway-width-z9:               1.1;
+@trunk-width-z9:                  1.1;
+@primary-width-z9:                1.1;
+@secondary-width-z9:              0.8;
 
-@motorway-width-z10:              1.9;
-@trunk-width-z10:                 1.9;
-@primary-width-z10:               1.8;
+@motorway-width-z10:              1.5;
+@trunk-width-z10:                 1.5;
+@primary-width-z10:               1.4;
 @secondary-width-z10:             1;
 
-@motorway-width-z11:              2.0;
-@trunk-width-z11:                 1.9;
-@primary-width-z11:               1.8;
+@motorway-width-z11:              1.8;
+@trunk-width-z11:                 1.7;
+@primary-width-z11:               1.6;
 @secondary-width-z11:             1;
 
-@motorway-width-z12:              3.5;
-@motorway-link-width-z12:         1.5;
-@trunk-width-z12:                 3.5;
-@primary-width-z12:               3.5;
-@secondary-width-z12:             3.5;
-@tertiary-width-z12:              2.5;
+@motorway-width-z12:              2.5;
+@motorway-link-width-z12:         1;
+@trunk-width-z12:                 2.5;
+@primary-width-z12:               2.5;
+@secondary-width-z12:             2.5;
+@tertiary-width-z12:              1.5;
 
-@motorway-width-z13:              6;
-@motorway-link-width-z13:         4;
-@trunk-width-z13:                 6;
-@primary-width-z13:               5;
-@secondary-width-z13:             5;
-@tertiary-width-z13:              5;
-@residential-width-z13:           3;
-@living-street-width-z13:         2;
-@pedestrian-width-z13:            2;
-@bridleway-width-z13:             0.3;
-@footway-width-z13:               0.7;
-@cycleway-width-z13:              0.7;
-@path-width-z13:                  0.2;
-@track-width-z13:                 0.5;
-@track-grade1-width-z13:          0.5;
-@track-grade2-width-z13:          0.5;
-@steps-width-z13:                 0.7;
+@motorway-width-z13:              4;
+@motorway-link-width-z13:         2.5;
+@trunk-width-z13:                 4;
+@primary-width-z13:               3;
+@secondary-width-z13:             3;
+@tertiary-width-z13:              2.5;
+@residential-width-z13:           2;
+@living-street-width-z13:         1.5;
+@pedestrian-width-z13:            @living-street-width-z13;
 
-@secondary-width-z14:             5;
-@tertiary-width-z14:              5;
-@residential-width-z14:           3;
-@living-street-width-z14:         3;
-@pedestrian-width-z14:            3;
-@road-width-z14:                  2;
-@service-width-z14:               2;
 
-@motorway-width-z15:             10;
-@motorway-link-width-z15:         7.8;
-@trunk-width-z15:                10;
-@primary-width-z15:              10;
-@secondary-width-z15:             9;
-@tertiary-width-z15:              9;
-@residential-width-z15:           5;
-@living-street-width-z15:         5;
-@pedestrian-width-z15:            5;
-@bridleway-width-z15:             1.2;
-@footway-width-z15:               1;
-@cycleway-width-z15:              0.9;
-@path-width-z15:                  0.5;
-@track-width-z15:                 1.5;
-@track-grade1-width-z15:          0.75;
-@track-grade2-width-z15:          0.75;
-@steps-width-z15:                 3;
+@secondary-width-z14:             @secondary-width-z13;
+@tertiary-width-z14:              @tertiary-width-z13;
+@residential-width-z14:           @residential-width-z13;
+@living-street-width-z14:         @living-street-width-z13;
+@pedestrian-width-z14:            @living-street-width-z13;
+@road-width-z14:                  @residential-width-z13;
+@service-width-z14:               @living-street-width-z13;
 
-@secondary-width-z16:            10;
-@tertiary-width-z16:             10;
-@residential-width-z16:           6;
-@living-street-width-z16:         6;
-@pedestrian-width-z16:            6;
+@motorway-width-z15:             7;
+@motorway-link-width-z15:         5.8;
+@trunk-width-z15:                7;
+@primary-width-z15:              7;
+@secondary-width-z15:             6;
+@tertiary-width-z15:              6;
+@residential-width-z15:           4;
+@living-street-width-z15:         4;
+@pedestrian-width-z15:            4;
+
+
+@secondary-width-z16:            6.5;
+@tertiary-width-z16:             6.5;
+@residential-width-z16:           5;
+@living-street-width-z16:         5;
+@pedestrian-width-z16:            5;
 @road-width-z16:                  3.5;
-@service-width-z16:               3.5;
+@service-width-z16:               2.5;
 @minor-service-width-z16:         2;
-@footway-width-z16:               1.3;
-@cycleway-width-z16:              0.9;
 
-@motorway-width-z17:             18;
-@motorway-link-width-z17:        12;
-@trunk-width-z17:                18;
-@primary-width-z17:              18;
-@secondary-width-z17:            18;
-@tertiary-width-z17:             18;
-@residential-width-z17:          12;
-@living-street-width-z17:        12;
-@pedestrian-width-z17:           12;
-@road-width-z17:                  7;
-@service-width-z17:               7;
-@minor-service-width-z17:         3.5;
 
-@motorway-width-z18:             23;
-@motorway-link-width-z18:        14;
-@trunk-width-z18:                23;
-@primary-width-z18:              23;
-@secondary-width-z18:            23;
-@tertiary-width-z18:             23;
-@residential-width-z18:          14;
-@living-street-width-z18:        14;
-@pedestrian-width-z18:           14;
+@motorway-width-z17:             12;
+@motorway-link-width-z17:        8;
+@trunk-width-z17:                12;
+@primary-width-z17:              11;
+@secondary-width-z17:            11;
+@tertiary-width-z17:             11;
+@residential-width-z17:          8;
+@living-street-width-z17:        8;
+@pedestrian-width-z17:           8;
+@road-width-z17:                 6;
+@service-width-z17:              5;
+@minor-service-width-z17:        2.5;
+
+@motorway-width-z18:             16;
+@motorway-link-width-z18:        11;
+@trunk-width-z18:                16;
+@primary-width-z18:              15;
+@secondary-width-z18:            15;
+@tertiary-width-z18:             14;
+@residential-width-z18:          11;
+@living-street-width-z18:        11;
+@pedestrian-width-z18:           11;
 @road-width-z18:                  9;
-@service-width-z18:               9;
-@minor-service-width-z18:         5;
+@service-width-z18:               7;
+@minor-service-width-z18:         4;
 
-@motorway-width-z19:             33;
-@motorway-link-width-z19:        20;
-@trunk-width-z19:                33;
-@primary-width-z19:              32;
-@secondary-width-z19:            32;
-@tertiary-width-z19:             32;
-@residential-width-z19:          21;
-@living-street-width-z19:        21;
-@pedestrian-width-z19:           21;
-@road-width-z19:                 13;
-@service-width-z19:              13;
-@minor-service-width-z19:         7;
-
-@footway-width-z18:               1.3;
-@cycleway-width-z18:              1;
-
-@footway-width-z19:               1.6;
-@cycleway-width-z19:              1.3;
+@motorway-width-z19:             22;
+@motorway-link-width-z19:        15;
+@trunk-width-z19:                22;
+@primary-width-z19:              21;
+@secondary-width-z19:            21;
+@tertiary-width-z19:             20;
+@residential-width-z19:          16;
+@living-street-width-z19:        16;
+@pedestrian-width-z19:           16;
+@road-width-z19:                 11;
+@service-width-z19:              9;
+@minor-service-width-z19:        6;
 
 
 @major-casing-width-z11:          0.3;
@@ -214,9 +185,9 @@
 @secondary-casing-width-z13:      0.35;
 @major-casing-width-z13:          0.5;
 
-@casing-width-z14:                0.55;
+@casing-width-z14:                0.5;
 @secondary-casing-width-z14:      0.35;
-@major-casing-width-z14:          0.6;
+@major-casing-width-z14:          0.5;
 
 @casing-width-z15:                0.6;
 @secondary-casing-width-z15:      0.7;
@@ -255,27 +226,8 @@
 @bridge-casing-width-z19:         0.8;
 @major-bridge-casing-width-z19:   1;
 
-@paths-background-width:          1;
-@paths-bridge-casing-width:       0.5;
-@paths-tunnel-casing-width:       1;
-
 @junction-text-color:             #960000;
 @halo-color-for-minor-road: white;
-
-@motorway-oneway-arrow-color:     darken(@motorway-casing, 25%);
-@trunk-oneway-arrow-color:        darken(@trunk-casing, 25%);
-@primary-oneway-arrow-color:      darken(@primary-casing, 15%);
-@secondary-oneway-arrow-color:    darken(@secondary-casing, 10%);
-@tertiary-oneway-arrow-color:     darken(@tertiary-casing, 30%);
-@residential-oneway-arrow-color:  darken(@residential-casing, 40%);
-@living-street-oneway-arrow-color: darken(@residential-casing, 30%);
-@pedestrian-oneway-arrow-color:   darken(@pedestrian-casing, 25%);
-@raceway-oneway-arrow-color:      darken(@raceway-fill, 50%);
-@footway-oneway-arrow-color:      darken(@footway-fill, 35%);
-@steps-oneway-arrow-color:        darken(@steps-fill, 35%);
-@cycleway-oneway-arrow-color:     darken(@cycleway-fill, 25%);
-@track-oneway-arrow-color:        darken(@track-fill, 15%);
-@bridleway-oneway-arrow-color:    darken(@track-fill, 10%);
 
 @shield-size: 9;
 @shield-size-z16: 10;
@@ -596,153 +548,83 @@
       }
     }
 
-    [feature = 'highway_steps'] {
-      .bridges-casing {
-        [zoom >= 14][access != 'no'],
-        [zoom >= 15] {
-          line-width: @steps-width-z13 + 2 * (@paths-background-width + @paths-bridge-casing-width);
-          [zoom >= 15] { line-width: @steps-width-z15 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          line-color: @bridge-casing;
-          line-join: round;
-        }
-      }
-      .tunnels-casing {
-        [zoom >= 13][access != 'no'],
-        [zoom >= 15] {
-          line-width: @steps-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
-          [zoom >= 15] { line-width: @steps-width-z15 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
-          line-color: @tunnel-casing;
-          line-dasharray: 4,2;
-        }
-      }
-    }
-
-    [feature = 'highway_bridleway'],
-    [feature = 'highway_path'][horse = 'designated'] {
-      .bridges-casing {
-        [zoom >= 14][access != 'no'],
-        [zoom >= 15] {
-          line-width: @bridleway-width-z13 + 2 * (@paths-background-width + @paths-bridge-casing-width);
-          [zoom >= 15] { line-width: @bridleway-width-z15 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          line-color: @bridge-casing;
-          line-join: round;
-        }
-      }
-      .tunnels-casing {
-        [zoom >= 13][access != 'no'],
-        [zoom >= 15] {
-          line-width: @bridleway-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
-          [zoom >= 15] { line-width: @bridleway-width-z15 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
-          line-color: @tunnel-casing;
-          line-dasharray: 4,2;
-        }
-      }
-    }
-
-    [feature = 'highway_footway'],
-    [feature = 'highway_path'][bicycle != 'designated'][horse != 'designated'] {
-      .bridges-casing {
-        [zoom >= 14][access != 'no'],
-        [zoom >= 15] {
-          line-width: @footway-width-z13 + 2 * (@paths-background-width + @paths-bridge-casing-width);
-          [zoom >= 15] { line-width: @footway-width-z15 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          [zoom >= 16] { line-width: @footway-width-z16 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          [zoom >= 18] { line-width: @footway-width-z18 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          [zoom >= 19] { line-width: @footway-width-z19 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          line-color: @bridge-casing;
-          line-join: round;
-        }
-      }
-      .tunnels-casing {
-        [zoom >= 14][access != 'no'],
-        [zoom >= 15] {
-          line-width: @footway-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
-          [zoom >= 15] { line-width: @footway-width-z15 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
-          [zoom >= 16] { line-width: @footway-width-z16 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
-          [zoom >= 18] { line-width: @footway-width-z18 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
-          [zoom >= 19] { line-width: @footway-width-z19 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          line-color: @tunnel-casing;
-          line-dasharray: 4,2;
-        }
-      }
-    }
-
-    [feature = 'highway_cycleway'],
-    [feature = 'highway_path'][bicycle = 'designated'] {
-      .bridges-casing {
-        [zoom >= 14][access != 'no'],
-        [zoom >= 15] {
-          line-width: @cycleway-width-z13 + 2 * (@paths-background-width + @paths-bridge-casing-width);
-          [zoom >= 15] { line-width: @cycleway-width-z15 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          [zoom >= 16] { line-width: @cycleway-width-z16 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          [zoom >= 18] { line-width: @cycleway-width-z18 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          [zoom >= 19] { line-width: @cycleway-width-z19 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          line-color: @bridge-casing;
-          line-join: round;
-        }
-      }
-      .tunnels-casing {
-        [zoom >= 13][access != 'no'],
-        [zoom >= 15] {
-          line-width: @cycleway-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
-          [zoom >= 15] { line-width: @cycleway-width-z15 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
-          [zoom >= 16] { line-width: @cycleway-width-z16 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
-          [zoom >= 18] { line-width: @cycleway-width-z18 + 2 * (@paths-background-width + @paths-tunnel-casing-width); }
-          [zoom >= 19] { line-width: @cycleway-width-z19 + 2 * (@paths-background-width + @paths-bridge-casing-width); }
-          line-color: @tunnel-casing;
-          line-dasharray: 4,2;
-        }
-      }
-    }
-
     [feature = 'highway_track'] {
-      .bridges-casing {
-        [zoom >= 13][access != 'no'] {
-          line-color: @bridge-casing;
+      [zoom >= 13] {
+        line-color: @track-casing;
+        line-width: @living-street-width-z13;
+        [zoom >= 14] { line-width: @living-street-width-z14; }
+        [zoom >= 15] { line-width: @living-street-width-z15; }
+        [zoom >= 16] { line-width: @living-street-width-z16; }
+        [zoom >= 17] { line-width: @living-street-width-z17; }
+        [zoom >= 18] { line-width: @living-street-width-z18; }
+        [zoom >= 19] { line-width: @living-street-width-z19; }
+        .roads-casing {
           line-join: round;
-          line-width: @track-width-z13 + 2 * (@paths-background-width + @paths-bridge-casing-width);
+          line-cap: round;
+        }
+        .tunnels-casing {
+          line-dasharray: 4,2;
+        }
+        .bridges-casing {
+          [zoom >= 14] {
+            line-color: @bridge-casing;
+            line-join: round;
+          }
+        }
+      }
+    }
+
+    /*[feature = 'highway_track'] {
+      /* We don't set opacity here, so it's 1.0. Aside from that, it's basically a copy of roads-fill::background in the track part of ::fill */
+    /*  .bridges-casing {
+        [zoom >= 13][access != 'no'] {
+          line-color: @track-casing;
+          line-join: round;
+          line-width: @track-width-z13 + 2 * @paths-background-width;
           [tracktype = 'grade1'] {
-            line-width: @track-grade1-width-z13 + 2 * (@paths-background-width + @paths-bridge-casing-width);
+            line-width: @track-grade1-width-z13 + 2 * @paths-background-width;
           }
           [tracktype = 'grade2'] {
-            line-width: @track-grade2-width-z13 + 2 * (@paths-background-width + @paths-bridge-casing-width);
+            line-width: @track-grade2-width-z13 + 2 * @paths-background-width;
           }
         }
         [zoom >= 15] {
-          line-width: @track-width-z15 + 2 * (@paths-background-width + @paths-bridge-casing-width);
+          line-width: @track-width-z15 + 2 * @paths-background-width;
           [tracktype = 'grade1'] {
-            line-width: @track-grade1-width-z15 + 2 * (@paths-background-width + @paths-bridge-casing-width);
+            line-width: @track-grade1-width-z15 + 2 * @paths-background-width;
           }
           [tracktype = 'grade2'] {
-            line-width: @track-grade2-width-z15 + 2 * (@paths-background-width + @paths-bridge-casing-width);
+            line-width: @track-grade2-width-z15 + 2 * @paths-background-width;
           }
         }
       }
       .tunnels-casing {
         [zoom >= 13][access != 'no'],
         [zoom >= 15] {
-          line-color: @tunnel-casing;
-          line-dasharray: 4,2;
-          line-width: @track-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
-          [tracktype = 'grade1'] {
-            line-width: @track-grade1-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
+          line-color: @track-casing;
+          line-join: round;
+          line-cap: round;
+          line-width: @track-width-z13 + 2 * @paths-background-width;
+          /* With the heavier dasharrays on grade1 and grade2 it helps to make the casing a bit larger */
+        /*  [tracktype = 'grade1'] {
+            line-width: @track-grade1-width-z13 + 2 * @paths-background-width;
           }
           [tracktype = 'grade2'] {
-            line-width: @track-grade2-width-z13 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
+            line-width: @track-grade2-width-z13 + 2 * @paths-background-width;
           }
-          [zoom >= 15]{
-            line-width: @track-width-z15 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
+
+          [zoom >= 15] {
+            line-width: @track-width-z15 + 2 * @paths-background-width;
             [tracktype = 'grade1'] {
-              line-width: @track-grade1-width-z15 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
+              line-width: @track-grade1-width-z15 + 2 * @paths-background-width;
             }
             [tracktype = 'grade2'] {
-              line-width: @track-grade2-width-z15 + 2 * (@paths-background-width + @paths-tunnel-casing-width);
+              line-width: @track-grade2-width-z15 + 2 * @paths-background-width;
             }
           }
         }
       }
-    }
-
+    }*/
 
     [feature = 'railway_tram'],
     [feature = 'railway_tram-service'][zoom >= 15] {
@@ -840,161 +722,6 @@
   }
 
   ::bridges_and_tunnels_background {
-    [feature = 'highway_bridleway'],
-    [feature = 'highway_path'][horse = 'designated'] {
-      .bridges-casing {
-        [zoom >= 14][access != 'no'],
-        [zoom >= 15] {
-          line-width: @bridleway-width-z13 + 2 * @paths-background-width;
-          [zoom >= 15] { line-width: @bridleway-width-z15 + 2 * @paths-background-width; }
-          line-color: @bridleway-casing;
-          line-join: round;
-        }
-      }
-      .tunnels-casing {
-        [zoom >= 13][access != 'no'],
-        [zoom >= 15] {
-          line-color: @bridleway-casing;
-          line-cap: round;
-          line-join: round;
-          line-width: @bridleway-width-z13 + 2 * @paths-background-width;
-          [zoom >= 15] { line-width: @bridleway-width-z15 + 2 * @paths-background-width; }
-        }
-      }
-    }
-
-    [feature = 'highway_footway'],
-    [feature = 'highway_path'][bicycle != 'designated'][horse != 'designated'] {
-      .bridges-casing {
-        [zoom >= 14][access != 'no'],
-        [zoom >= 15] {
-          line-width: @footway-width-z13 + 2 * @paths-background-width;
-          [zoom >= 15] { line-width: @footway-width-z15 + 2 * @paths-background-width; }
-          [zoom >= 16] { line-width: @footway-width-z16 + 2 * @paths-background-width; }
-          [zoom >= 18] { line-width: @footway-width-z18 + 2 * @paths-background-width; }
-          [zoom >= 19] { line-width: @footway-width-z19 + 2 * @paths-background-width; }
-          line-color: @footway-casing;
-          line-join: round;
-        }
-      }
-      .tunnels-casing {
-        [zoom >= 13][access != 'no'],
-        [zoom >= 15] {
-          line-color: @footway-casing;
-          line-cap: round;
-          line-join: round;
-          line-width: @footway-width-z13 + 2 * @paths-background-width;
-          [zoom >= 15] { line-width: @footway-width-z15 + 2 * @paths-background-width; }
-          [zoom >= 16] { line-width: @footway-width-z16 + 2 * @paths-background-width; }
-          [zoom >= 18] { line-width: @footway-width-z18 + 2 * @paths-background-width; }
-          [zoom >= 19] { line-width: @footway-width-z19 + 2 * @paths-background-width; }
-        }
-      }
-    }
-
-    [feature = 'highway_cycleway'],
-    [feature = 'highway_path'][bicycle = 'designated'] {
-      .bridges-casing {
-        [zoom >= 14][access != 'no'],
-        [zoom >= 15] {
-          line-width: @cycleway-width-z13 + 2 * @paths-background-width;
-          [zoom >= 15] { line-width: @cycleway-width-z15 + 2 * @paths-background-width; }
-          [zoom >= 16] { line-width: @cycleway-width-z16 + 2 * @paths-background-width; }
-          [zoom >= 18] { line-width: @cycleway-width-z18 + 2 * @paths-background-width; }
-          [zoom >= 19] { line-width: @cycleway-width-z19 + 2 * @paths-background-width; }
-          line-color: @cycleway-casing;
-          line-join: round;
-        }
-      }
-      .tunnels-casing {
-        [zoom >= 13][access != 'no'],
-        [zoom >= 15] {
-          line-color: @cycleway-casing;
-          line-cap: round;
-          line-join: round;
-          line-width: @cycleway-width-z13 + 2 * @paths-background-width;
-          [zoom >= 15] { line-width: @cycleway-width-z15 + 2 * @paths-background-width; }
-          [zoom >= 16] { line-width: @cycleway-width-z16 + 2 * @paths-background-width; }
-          [zoom >= 18] { line-width: @cycleway-width-z18 + 2 * @paths-background-width; }
-          [zoom >= 19] { line-width: @cycleway-width-z19 + 2 * @paths-background-width; }
-        }
-      }
-    }
-
-    [feature = 'highway_steps'] {
-      .bridges-casing {
-        [zoom >= 14][access != 'no'],
-        [zoom >= 15] {
-          line-width: @steps-width-z13 + 2 * @paths-background-width;
-          [zoom >= 15] { line-width: @steps-width-z15 + 2 * @paths-background-width; }
-          line-color: @steps-casing;
-          line-join: round;
-        }
-      }
-      .tunnels-casing {
-        [zoom >= 13][access != 'no'],
-        [zoom >= 15] {
-          line-color: @steps-casing;
-          line-cap: round;
-          line-join: round;
-          line-width: @steps-width-z13 + 2 * @paths-background-width;
-          [zoom >= 15] { line-width: @steps-width-z15 + 2 * @paths-background-width; }
-        }
-      }
-    }
-
-    [feature = 'highway_track'] {
-      /* We don't set opacity here, so it's 1.0. Aside from that, it's basically a copy of roads-fill::background in the track part of ::fill */
-      .bridges-casing {
-        [zoom >= 13][access != 'no'] {
-          line-color: @track-casing;
-          line-join: round;
-          line-width: @track-width-z13 + 2 * @paths-background-width;
-          [tracktype = 'grade1'] {
-            line-width: @track-grade1-width-z13 + 2 * @paths-background-width;
-          }
-          [tracktype = 'grade2'] {
-            line-width: @track-grade2-width-z13 + 2 * @paths-background-width;
-          }
-        }
-        [zoom >= 15] {
-          line-width: @track-width-z15 + 2 * @paths-background-width;
-          [tracktype = 'grade1'] {
-            line-width: @track-grade1-width-z15 + 2 * @paths-background-width;
-          }
-          [tracktype = 'grade2'] {
-            line-width: @track-grade2-width-z15 + 2 * @paths-background-width;
-          }
-        }
-      }
-      .tunnels-casing {
-        [zoom >= 13][access != 'no'],
-        [zoom >= 15] {
-          line-color: @track-casing;
-          line-join: round;
-          line-cap: round;
-          line-width: @track-width-z13 + 2 * @paths-background-width;
-          /* With the heavier dasharrays on grade1 and grade2 it helps to make the casing a bit larger */
-          [tracktype = 'grade1'] {
-            line-width: @track-grade1-width-z13 + 2 * @paths-background-width;
-          }
-          [tracktype = 'grade2'] {
-            line-width: @track-grade2-width-z13 + 2 * @paths-background-width;
-          }
-
-          [zoom >= 15] {
-            line-width: @track-width-z15 + 2 * @paths-background-width;
-            [tracktype = 'grade1'] {
-              line-width: @track-grade1-width-z15 + 2 * @paths-background-width;
-            }
-            [tracktype = 'grade2'] {
-              line-width: @track-grade2-width-z15 + 2 * @paths-background-width;
-            }
-          }
-        }
-      }
-    }
-
     [feature = 'railway_rail'][zoom >= 13],
     [feature = 'railway_preserved'][zoom >= 13],
     [feature = 'railway_monorail'][zoom >= 14] {
@@ -1143,7 +870,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           b/line-width: 7;
           b/line-dasharray: 8,6;
         }
-        [construction = 'footway'],
+        /* [construction = 'footway'],
         [construction = 'cycleway'],
         [construction = 'bridleway'],
         [construction = 'path'],
@@ -1158,7 +885,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           b/line-width: 1.2;
           b/line-color: #69f;
           b/line-dasharray: 2,6;
-        }
+        } */
       }
     }
 
@@ -1288,7 +1015,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         line-width: @secondary-width-z10;
       }
       [zoom >= 11] { line-width: @secondary-width-z11; }
-      [zoom >= 12] { 
+      [zoom >= 12] {
         line-color: @secondary-fill;
         line-width: @secondary-width-z12 - 2 * @secondary-casing-width-z12;
         line-cap: round;
@@ -1516,241 +1243,53 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       }
     }
 
-    [feature = 'highway_raceway'] {
-      [zoom >= 12] {
-        line-color: @raceway-fill;
-        line-width: 1.2;
-        line-join: round;
-        line-cap: round;
-      }
-      [zoom >= 13] { line-width: 2; }
-      [zoom >= 14] { line-width: 3; }
-      [zoom >= 15] { line-width: 6; }
-      [zoom >= 18] { line-width: 8; }
-      [zoom >= 19] { line-width: 12; }
-      [zoom >= 20] { line-width: 24; }
-    }
-
-    [feature = 'highway_platform'] {
-      [zoom >= 16] {
-        line-join: round;
-        line-width: 6;
-        line-color: grey;
-        line-cap: round;
-        b/line-width: 4;
-        b/line-color: #bbbbbb;
-        b/line-cap: round;
-        b/line-join: round;
-      }
-    }
-
-    [feature = 'highway_steps'] {
-      [zoom >= 13][access != 'no'],
-      [zoom >= 15] {
-        .roads-fill[zoom >= 15] {
-          background/line-color: @steps-casing;
-          background/line-cap: round;
-          background/line-join: round;
-          background/line-width: @steps-width-z15 + 2 * @paths-background-width;
-          background/line-opacity: 0.4;
-        }
-        line/line-color: @steps-fill;
-        line/line-dasharray: 2,1;
-        line/line-width: @steps-width-z13;
-        [zoom >= 15] { line/line-width:  @steps-width-z15; }
-      }
-    }
-
-    [feature = 'highway_bridleway'],
-    [feature = 'highway_path'][horse = 'designated'] {
-      [zoom >= 13][access != 'no'],
-      [zoom >= 15] {
-        .roads-fill[zoom >= 15] {
-          background/line-color: @bridleway-casing;
-          background/line-cap: round;
-          background/line-join: round;
-          background/line-width: @bridleway-width-z15 + 2 * @paths-background-width;
-          background/line-opacity: 0.4;
-        }
-        line/line-color: @bridleway-fill;
-        line/line-dasharray: 4,2;
-        line/line-width: @bridleway-width-z13;
-        [zoom >= 15] { line/line-width: @bridleway-width-z15; }
-        .tunnels-fill {
-          line/line-join: round;
-          line/line-cap: round;
-        }
-      }
-    }
-
-    [feature = 'highway_footway'],
-    [feature = 'highway_path'][bicycle != 'designated'][horse != 'designated'] {
-      [zoom >= 13][access != 'no'],
-      [zoom >= 15] {
-        .roads-fill[zoom >= 15] {
-          background/line-color: @footway-casing;
-          background/line-cap: round;
-          background/line-join: round;
-          background/line-width: @footway-width-z15 + 2 * @paths-background-width;
-          background/line-opacity: 0.4;
-          [zoom >= 16] {
-            background/line-width: @footway-width-z16 + 2 * @paths-background-width;
-          }
-          [zoom >= 18] {
-            background/line-width: @footway-width-z18 + 2 * @paths-background-width;
-          }
-          [zoom >= 19] {
-            background/line-width: @footway-width-z19 + 2 * @paths-background-width;
-          }
-        }
-        line/line-color: @footway-fill;
-        line/line-dasharray: 1,3;
-        line/line-join: round;
-        line/line-cap: round;
-        line/line-width: @footway-width-z13;
-        [zoom >= 15][int_surface = 'paved'] {
-          line/line-dasharray: 2,3.5;
-          line/line-width: @footway-width-z15;
-          [zoom >= 16] {
-            line/line-dasharray: 3,3.5;
-            line/line-width: @footway-width-z16;
-          }
-          [zoom >= 17] {
-            line/line-dasharray: 3,3;
-          }
-          [zoom >= 18] {
-            line/line-width: @footway-width-z18;
-          }
-          [zoom >= 19] {
-            line/line-width: @footway-width-z19;
-          }
-        }
-        [zoom >= 15][int_surface = null] {
-          line/line-color: @footway-fill;
-          line/line-dasharray: 1,3,2,4;
-          line/line-join: round;
-          line/line-cap: round;
-          line/line-width: @footway-width-z15;
-          [zoom >= 16] {
-            line/line-dasharray: 1,4,2,3;
-            line/line-width: @footway-width-z16;
-          }
-          [zoom >= 18] {
-            line/line-width: @footway-width-z18;
-          }
-          [zoom >= 19] {
-            line/line-width: @footway-width-z19;
-          }
-        }
-        [zoom >= 15][int_surface = 'unpaved'] {
-          line/line-color: @footway-fill;
-          line/line-dasharray: 1,4;
-          line/line-join: round;
-          line/line-cap: round;
-          line/line-width: @footway-width-z15;
-          [zoom >= 16] {
-            line/line-width: @footway-width-z16;
-          }
-          [zoom >= 18] {
-            line/line-width: @footway-width-z18;
-          }
-          [zoom >= 19] {
-            line/line-width: @footway-width-z19;
-          }
-        }
-      }
-    }
-
-    [feature = 'highway_cycleway'],
-    [feature = 'highway_path'][bicycle = 'designated'] {
-      [zoom >= 13][access != 'no'],
-      [zoom >= 15] {
-        .roads-fill[zoom >= 15] {
-          background/line-color: @cycleway-casing;
-          background/line-cap: round;
-          background/line-join: round;
-          background/line-width: @cycleway-width-z15 + 2 * @paths-background-width;
-          background/line-opacity: 0.4;
-          [zoom >= 16] {
-            background/line-width: @cycleway-width-z16 + 2 * @paths-background-width;
-          }
-          [zoom >= 18] {
-            background/line-width: @cycleway-width-z18 + 2 * @paths-background-width;
-          }
-          [zoom >= 19] {
-            background/line-width: @cycleway-width-z19 + 2 * @paths-background-width;
-          }
-        }
-        line/line-color: @cycleway-fill;
-        line/line-dasharray: 1,3;
-        line/line-join: round;
-        line/line-cap: round;
-        line/line-width: @cycleway-width-z13;
-        [zoom >= 15][int_surface = 'paved'] {
-          line/line-dasharray: 2,3.5;
-          line/line-width: @cycleway-width-z15;
-          [zoom >= 16] {
-            line/line-dasharray: 3,3.5;
-            line/line-width: @cycleway-width-z16;
-          }
-          [zoom >= 17] {
-            line/line-dasharray: 3,3;
-          }
-          [zoom >= 18] {
-            line/line-width: @cycleway-width-z18;
-          }
-          [zoom >= 19] {
-            line/line-width: @cycleway-width-z19;
-          }
-        }
-        [zoom >= 15][int_surface = null] {
-          line/line-color: @cycleway-fill;
-          line/line-dasharray: 1,3,2,4;
-          line/line-join: round;
-          line/line-cap: round;
-          line/line-width: @cycleway-width-z15;
-          [zoom >= 16] {
-            line/line-dasharray: 1,4,2,3;
-            line/line-width: @cycleway-width-z16;
-          }
-          [zoom >= 18] {
-            line/line-width: @cycleway-width-z18;
-          }
-          [zoom >= 19] {
-            line/line-width: @cycleway-width-z19;
-          }
-        }
-        [zoom >= 15][int_surface = 'unpaved'] {
-          line/line-color: @cycleway-fill;
-          line/line-dasharray: 1,4;
-          line/line-join: round;
-          line/line-cap: round;
-          line/line-width:  @cycleway-width-z15;
-          [zoom >= 16] {
-            line/line-width:  @cycleway-width-z16;
-          }
-          [zoom >= 18] {
-            line/line-width: @cycleway-width-z18;
-          }
-          [zoom >= 19] {
-            line/line-width:  @cycleway-width-z19;
-          }
-        }
-      }
-    }
-
     [feature = 'highway_track'] {
+      [zoom >= 13] {
+        line-width: @living-street-width-z13 - 2 * @residential-casing-width-z13;
+        [zoom >= 14] { line-width: @living-street-width-z14 - 2 * @casing-width-z14; }
+        [zoom >= 15] { line-width: @living-street-width-z15 - 2 * @casing-width-z15; }
+        [zoom >= 16] { line-width: @living-street-width-z16 - 2 * @casing-width-z16; }
+        [zoom >= 17] { line-width: @living-street-width-z17 - 2 * @casing-width-z17; }
+        [zoom >= 18] { line-width: @living-street-width-z18 - 2 * @casing-width-z18; }
+        [zoom >= 19] { line-width: @living-street-width-z19 - 2 * @casing-width-z19; }
+        .roads-fill, .bridges-fill {
+          line-color: @living-street-fill;
+        }
+        .tunnels-fill {
+          line-color: @living-street-tunnel-fill;
+        }
+        .bridges-fill {
+          line-width: @living-street-width-z13 - 2 * @bridge-casing-width-z13;
+          [zoom >= 14] { line-width: @living-street-width-z14 - 2 * @bridge-casing-width-z14; }
+          [zoom >= 15] { line-width: @living-street-width-z15 - 2 * @bridge-casing-width-z15; }
+          [zoom >= 16] { line-width: @living-street-width-z16 - 2 * @bridge-casing-width-z16; }
+          [zoom >= 17] { line-width: @living-street-width-z17 - 2 * @bridge-casing-width-z17; }
+          [zoom >= 18] { line-width: @living-street-width-z18 - 2 * @bridge-casing-width-z18; }
+          [zoom >= 19] { line-width: @living-street-width-z19 - 2 * @bridge-casing-width-z19; }
+        }
+        line-cap: round;
+        line-join: round;
+        [tracktype = 'grade3'],
+        [tracktype = 'grade4'],
+        [tracktype = 'grade5']{
+            line/line-color: @track-casing;
+            line/line-dasharray: 0.5,2;
+        }
+      }
+    }
+
+    /*[feature = 'highway_track'] {
       [zoom >= 13][access != 'no'],
       [zoom >= 15] {
         /* The white casing that you mainly see against forests and other dark features */
-        .roads-fill[zoom >= 15] {
+    /*    .roads-fill[zoom >= 15] {
           background/line-opacity: 0.4;
           background/line-color: @track-casing;
           background/line-join: round;
           background/line-cap: round;
           background/line-width: @track-width-z15 + 2 * @paths-background-width;
           /* With the heavier dasharrays on grade1 and grade2 it helps to make the casing a bit larger */
-          [tracktype = 'grade1'] {
+     /*     [tracktype = 'grade1'] {
             background/line-width: @track-grade1-width-z15 + 2 * @paths-background-width;
           }
           [tracktype = 'grade2'] {
@@ -1759,7 +1298,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         }
 
         /* Set the properties of the brown inside */
-        line/line-color: @track-fill;
+    /*    line/line-color: @track-fill;
         line/line-dasharray: 5,4,2,4;
         line/line-cap: round;
         line/line-join: round;
@@ -1802,6 +1341,34 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
             line/line-dasharray: 2,8;
           }
         }
+      }
+    }*/
+
+    [feature = 'highway_raceway'] {
+      [zoom >= 12] {
+        line-color: @raceway-fill;
+        line-width: 1.2;
+        line-join: round;
+        line-cap: round;
+      }
+      [zoom >= 13] { line-width: 2; }
+      [zoom >= 14] { line-width: 3; }
+      [zoom >= 15] { line-width: 6; }
+      [zoom >= 18] { line-width: 8; }
+      [zoom >= 19] { line-width: 12; }
+      [zoom >= 20] { line-width: 24; }
+    }
+
+    [feature = 'highway_platform'] {
+      [zoom >= 16] {
+        line-join: round;
+        line-width: 6;
+        line-color: grey;
+        line-cap: round;
+        b/line-width: 4;
+        b/line-color: #bbbbbb;
+        b/line-cap: round;
+        b/line-join: round;
       }
     }
 
@@ -2297,25 +1864,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     }
   }
 
-  [feature = 'highway_pedestrian'],
-  [feature = 'highway_service'],
-  [feature = 'highway_footway'],
-  [feature = 'highway_cycleway'],
-  [feature = 'highway_path'] {
-    [zoom >= 14] {
-      line-color: grey;
-      line-width: 1;
-    }
-  }
-
-  [feature = 'highway_track'][zoom >= 14] {
-    line-color: @track-fill;
-    line-width: 1;
-    line-dasharray: 5,4,2,4;
-    line-cap: round;
-    line-join: round;
-  }
-
   [feature = 'highway_platform'],
   [feature = 'railway_platform'] {
     [zoom >= 16] {
@@ -2338,19 +1886,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [zoom >= 14] {
       polygon-fill: #fff;
     }
-  }
-
-  [feature = 'highway_pedestrian'],
-  [feature = 'highway_footway'],
-  [feature = 'highway_cycleway'],
-  [feature = 'highway_path'] {
-    [zoom >= 14] {
-      polygon-fill: @pedestrian-fill;
-    }
-  }
-
-  [feature = 'highway_track'][zoom >= 14] {
-    polygon-fill: #cdbea0;
   }
 
   [feature = 'highway_platform'],
@@ -2547,7 +2082,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         access/line-opacity: 0.5;
         access/line-join: round;
         access/line-cap: round;
-      }    
+      }
     }
 
     [feature = 'highway_service'][service = 'INT-minor'][zoom >= 16] {
@@ -2901,28 +2436,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       text-size: 12;
     }
   }
-}
 
-#roads-area-text-name {
-  [way_pixels > 3000],
-  [zoom >= 17] {
-    [zoom >= 15] {
-      text-name: "[name]";
-      text-size: 8;
-      text-face-name: @book-fonts;
-      text-placement: interior;
-      text-wrap-width: 30;
-    }
-    [zoom >= 16] {
-      text-size: 9;
-    }
-    [zoom >= 17] {
-      text-size: 11;
-    }
-  }
-}
-
-#paths-text-name {
   [highway = 'track'] {
     [zoom >= 15] {
       text-name: "[name]";
@@ -2946,121 +2460,23 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       text-dy: 9;
     }
   }
+}
 
-  [highway = 'bridleway'],
-  [highway = 'footway'],
-  [highway = 'cycleway'],
-  [highway = 'path'],
-  [highway = 'steps'] {
-    [zoom >= 16] {
+#roads-area-text-name {
+  [way_pixels > 3000],
+  [zoom >= 17] {
+    [zoom >= 15] {
       text-name: "[name]";
-      text-fill: #222;
-      text-size: 9;
-      text-halo-radius: 1;
-      text-halo-fill: rgba(255,255,255,0.6);
-      text-spacing: 300;
-      text-clip: false;
-      text-placement: line;
+      text-size: 8;
       text-face-name: @book-fonts;
-      text-vertical-alignment: middle;
-      text-dy: 7;
+      text-placement: interior;
+      text-wrap-width: 30;
+    }
+    [zoom >= 16] {
+      text-size: 9;
     }
     [zoom >= 17] {
       text-size: 11;
-      text-dy: 9;
-    }
-  }
-}
-
-.directions::directions {
-  [zoom >= 16] {
-    // intentionally omitting highway_platform, highway_construction
-    [feature = 'highway_motorway'],
-    [feature = 'highway_motorway_link'],
-    [feature = 'highway_trunk'],
-    [feature = 'highway_trunk_link'],
-    [feature = 'highway_primary'],
-    [feature = 'highway_primary_link'],
-    [feature = 'highway_secondary'],
-    [feature = 'highway_secondary_link'],
-    [feature = 'highway_tertiary'],
-    [feature = 'highway_tertiary_link'],
-    [feature = 'highway_residential'],
-    [feature = 'highway_unclassified'],
-    [feature = 'highway_living_street'],
-    [feature = 'highway_road'],
-    [feature = 'highway_service'],
-    [feature = 'highway_pedestrian'],
-    [feature = 'highway_raceway'],
-    [feature = 'highway_cycleway'],
-    [feature = 'highway_footway'],
-    [feature = 'highway_path'],
-    [feature = 'highway_steps'],
-    [feature = 'highway_track'],
-    [feature = 'highway_bridleway'] {
-      [oneway = 'yes'],
-      [oneway = '-1'] {
-        marker-placement: line;
-        marker-spacing: 180;
-        marker-max-error: 0.5;
-
-        marker-file: url('symbols/oneway.svg');
-        [oneway = '-1'] {
-          marker-file: url('symbols/oneway-reverse.svg');
-        }
-
-        [feature = 'highway_motorway'],
-        [feature = 'highway_motorway_link'] {
-          marker-fill: @motorway-oneway-arrow-color;
-        }
-        [feature = 'highway_trunk'],
-        [feature = 'highway_trunk_link'] {
-          marker-fill: @trunk-oneway-arrow-color;
-        }
-        [feature = 'highway_primary'],
-        [feature = 'highway_primary_link'] {
-          marker-fill: @primary-oneway-arrow-color;
-        }
-        [feature = 'highway_secondary'],
-        [feature = 'highway_secondary_link'] {
-          marker-fill: @secondary-oneway-arrow-color;
-        }
-        [feature = 'highway_tertiary'],
-        [feature = 'highway_tertiary_link'] {
-          marker-fill: @tertiary-oneway-arrow-color;
-        }
-        [feature = 'highway_residential'],
-        [feature = 'highway_unclassified'],
-        [feature = 'highway_road'],
-        [feature = 'highway_service'] {
-          marker-fill: @residential-oneway-arrow-color;
-        }
-        [feature = 'highway_living_street'] {
-          marker-fill: @living-street-oneway-arrow-color;
-        }
-        [feature = 'highway_pedestrian'] {
-          marker-fill: @pedestrian-oneway-arrow-color;
-        }
-        [feature = 'highway_raceway'] {
-          marker-fill: @raceway-oneway-arrow-color;
-        }
-        [feature = 'highway_footway'],
-        [feature = 'highway_path'] {
-          marker-fill: @footway-oneway-arrow-color;
-        }
-        [feature = 'highway_steps'] {
-          marker-fill: @steps-oneway-arrow-color;
-        }
-        [feature = 'highway_cycleway'] {
-          marker-fill: @cycleway-oneway-arrow-color;
-        }
-        [feature = 'highway_track'] {
-          marker-fill: @track-oneway-arrow-color;
-        }
-        [feature = 'highway_bridleway'] {
-          marker-fill: @bridleway-oneway-arrow-color;
-        }
-      }
     }
   }
 }
